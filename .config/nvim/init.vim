@@ -331,6 +331,7 @@ inoremap <C-P> <C-\><C-O>:call CocActionAsync('showSignatureHelp')<cr>
 let g:coc_global_extensions = [
       \ 'coc-json',
       \ 'coc-rust-analyzer',
+      \ 'coc-prettier',
       \ 'coc-pyright',
       \ 'coc-tsserver',
       \ 'coc-docker',
