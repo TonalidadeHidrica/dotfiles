@@ -1,5 +1,8 @@
+/.config/Antibody Software/
 /.config/Autodesk/
+/.config/QDirStat/
 /.config/coc/
+/.config/com.docker.sandboxes/
 /.config/evcxr/
 /.config/fontconfig
 /.config/gdrive3/
@@ -8,11 +11,13 @@
 /.config/go
 /.config/htop/
 /.config/iterm2/
+/.config/nextjs-nodejs/
 /.config/nvim/.netrwhist
 /.config/powershell/git-autoclone-config.txt
 /.config/pulse/
 /.config/pypoetry/
 /.config/rclone/
+/.config/sandboxes/
 /.config/systemd/
 /.config/uv/
 /.config/wvpa.toml
