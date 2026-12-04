@@ -1,5 +1,7 @@
-Import-Module $env:ChocolateyInstall\helpers\chocolateyProfile.psm1
-refreshenv
+if ($env:ChocolateyInstall) {
+    Import-Module $env:ChocolateyInstall\helpers\chocolateyProfile.psm1
+    refreshenv
+}
 
 Set-Alias -Name vim -Value nvim
 
@@ -55,9 +57,11 @@ function Init-Wsl-Cd-Sync {
 
 # vcpkg
 $Env:VCPKGHOME="$env:USERPROFILE\dev\git\com\github\microsoft\vcpkg"
-$Env:PATH="$Env:PATH;$Env:VCPKGHOME\installed\x64-windows\bin"
-$Env:INCLUDE="$Env:INCLUDE;$Env:VCPKGHOME\installed\x64-windows\include"
-$Env:LIB="$Env:LIB;$Env:VCPKGHOME\installed\x64-windows\lib"
+if (Test-Path $Env:VCPKGHOME) {
+    $Env:PATH="$Env:PATH;$Env:VCPKGHOME\installed\x64-windows\bin"
+    $Env:INCLUDE="$Env:INCLUDE;$Env:VCPKGHOME\installed\x64-windows\include"
+    $Env:LIB="$Env:LIB;$Env:VCPKGHOME\installed\x64-windows\lib"
+}
 
 # Vim mode
 Set-PSReadLineOption -EditMode Vi
@@ -67,6 +71,11 @@ Set-PSReadLineKeyHandler -Chord F9 -Function HistorySearchForward
 Set-PSReadLineKeyHandler -Chord "Ctrl+w" -Function UnixWordRubout
 Set-PSReadLineKeyHandler -Chord "Ctrl+w" -ViMode Insert -Function BackwardKillWord
 Remove-PSReadLineKeyHandler -Chord "Ctrl+d"
+
+# fnm
+if (Get-Command fnm -ErrorAction SilentlyContinue) {
+    fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+}
 
 function git-autoclone {
     param (
